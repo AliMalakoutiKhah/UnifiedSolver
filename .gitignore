@@ -1,0 +1,24 @@
+#  Compiled Python.  These were TRACKED, which is why a stale .pyc could
+#  disagree with its source and a fresh clone would carry the disagreement.
+__pycache__/
+*.py[cod]
+
+#  Run output.  femlib.results deliberately places the results root OUTSIDE the
+#  source tree (its gate checks that), so this only catches a driver invoked with
+#  an explicit --outdir inside it.
+results/
+*.npz
+*.vtk
+
+#  NOT ignored, deliberately: docs/_eqimgs/.  The 663 equation images are derived
+#  from docs/*.py, so the instinct is to treat them as build output -- but
+#  regenerating them needs a working renderer, and tracking them is what lets the
+#  manual rebuild without one.  They are a cache cheaper to carry than to
+#  reproduce.  (The real defect is that they are named by hash with no manifest,
+#  so a stale or orphaned image is undetectable -- a build-script problem.)
+
+#  Editor and OS noise.
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
